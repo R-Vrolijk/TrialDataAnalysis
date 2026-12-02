@@ -18,9 +18,9 @@ ui <- fluidPage(
     
     mainPanel(
       
-      h3("Output"),
+      h3("Dataset information"),
       
-      p("Heatmap will appear here.")
+      uiOutput("dataset_info")
       
     )
     
