@@ -10,12 +10,23 @@ CSV file containing:
 - column
 - value
 
+### Data validation
+
+The application must:
+
+- validate the presence of row
+- validate the presence of column
+- validate the presence of value
+
+### Dataset summary
+
+The application must display:
+
+- file name
+- row count
+- column count
+- detected column names
+
 ### Output
 
-Heatmap visualization
-
-### Validation
-
-- row column must exist
-- column column must exist
-- value column must exist
+Heatmap visualization (planned)

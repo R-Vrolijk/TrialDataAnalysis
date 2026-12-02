@@ -2,18 +2,57 @@
 
 A Shiny application for visualizing trial data as heatmaps.
 
-## Goal
+## Current functionality
 
-The first version allows users to:
+### Data upload
 
-- Upload a CSV file
-- Select a value column
-- Visualize field data as a heatmap
+- Upload CSV files
+- Automatic dataset loading
 
-## Project status
+### Dataset validation
 
-🚧 In development
+The application checks for the required columns:
 
-## Author
+- row
+- column
+- value
 
-Rivka Vrolijk
+The user receives immediate feedback when columns are missing.
+
+### Dataset information
+
+After upload the application displays:
+
+- File name
+- Number of rows
+- Number of columns
+- Available column names
+
+## Example input
+
+```csv
+row,column,value
+1,1,10
+1,2,15
+2,1,12
+2,2,18
+```
+
+## Running the application
+
+```r
+shiny::runApp("app")
+```
+
+## Roadmap
+
+### Completed
+
+- Project setup
+- CSV upload
+- Dataset information
+- Dataset validation
+
+### Planned
+
+- Heatmap visualization

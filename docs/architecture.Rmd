@@ -1,0 +1,26 @@
+# Architecture
+
+## Application Flow
+
+Upload CSV
+    ↓
+Read Dataset
+    ↓
+Validate Columns
+    ↓
+Display Dataset Information
+    ↓
+Generate Heatmap
+
+## Required Columns
+
+- row
+- column
+- value
+
+## Future Extensions
+
+- Multiple value columns
+- PlantBreeder import
+- Trial summaries
+- Statistical analyses
