@@ -20,7 +20,13 @@ ui <- fluidPage(
       
       h3("Dataset information"),
       
-      uiOutput("dataset_info")
+      uiOutput("dataset_info"),
+      
+      br(),
+      
+      h3("Validation"),
+      
+      uiOutput("validation_status")
       
     )
     
