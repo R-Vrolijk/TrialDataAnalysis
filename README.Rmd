@@ -1,0 +1,19 @@
+# TrialDataAnalysis
+
+A Shiny application for visualizing trial data as heatmaps.
+
+## Goal
+
+The first version allows users to:
+
+- Upload a CSV file
+- Select a value column
+- Visualize field data as a heatmap
+
+## Project status
+
+🚧 In development
+
+## Author
+
+Rivka Vrolijk

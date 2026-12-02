@@ -1,0 +1,21 @@
+# Requirements
+
+## Version 1.0
+
+### Input
+
+CSV file containing:
+
+- row
+- column
+- value
+
+### Output
+
+Heatmap visualization
+
+### Validation
+
+- row column must exist
+- column column must exist
+- value column must exist
