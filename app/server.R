@@ -1,5 +1,6 @@
 library(shiny)
 library(readr)
+library(ggplot2)
 
 server <- function(input, output, session) {
   
@@ -95,6 +96,46 @@ server <- function(input, output, session) {
         )
       
     )
+    
+  })
+  
+  output$heatmap_plot <- renderPlot({
+    
+    req(uploaded_data())
+    
+    cols <- names(uploaded_data())
+    
+    validate(
+      need("row" %in% cols, "Missing column: row"),
+      need("column" %in% cols, "Missing column: column"),
+      need("value" %in% cols, "Missing column: value")
+    )
+    
+    df <- uploaded_data()
+    
+    ggplot(
+      df,
+      aes(
+        x = column,
+        y = -row,
+        fill = value
+      )
+    ) +
+      geom_tile(color = "white") +
+      scale_fill_gradient(
+        low = "lightblue",
+        high = "darkred"
+      ) +
+      labs(
+        x = "Column",
+        y = "Row",
+        fill = "Value"
+      ) +
+      coord_equal() +
+      theme_minimal() +
+      theme(
+        panel.grid = element_blank()
+      )
     
   })
   

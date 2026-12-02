@@ -26,7 +26,13 @@ ui <- fluidPage(
       
       h3("Validation"),
       
-      uiOutput("validation_status")
+      uiOutput("validation_status"),
+      
+      br(),
+      
+      h3("Heatmap"),
+      
+      plotOutput("heatmap_plot")
       
     )
     
