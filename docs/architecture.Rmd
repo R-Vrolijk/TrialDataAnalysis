@@ -6,21 +6,75 @@ Upload CSV
     ↓
 Read Dataset
     ↓
-Validate Columns
+Validate Dataset
     ↓
-Display Dataset Information
+Detect Traits
+    ↓
+Select Trait
     ↓
 Generate Heatmap
 
-## Required Columns
+## Components
+
+### app/ui.R
+
+User interface:
+
+- file upload
+- trait selector
+- information panels
+- heatmap output
+
+### app/server.R
+
+Application logic:
+
+- file handling
+- validation
+- trait selection
+- rendering
+
+### R/validation.R
+
+Validation functions:
+
+- required columns
+- trait detection
+
+### R/heatmap.R
+
+Visualization functions:
+
+- heatmap generation
+- color scaling
+- labels
+
+## Current Data Model
+
+Required fields:
 
 - row
 - column
-- value
+
+Trait fields:
+
+- any additional columns
+
+Example:
+
+row | column | yield | disease | height
 
 ## Future Extensions
 
-- Multiple value columns
-- PlantBreeder import
-- Trial summaries
-- Statistical analyses
+### Visualisation
+
+- custom colour palettes
+- interactive plots
+- plot export
+
+### Analysis
+
+- summary statistics
+- trial comparisons
+- spatial analysis
+

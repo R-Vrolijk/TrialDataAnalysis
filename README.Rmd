@@ -1,41 +1,61 @@
 # TrialDataAnalysis
 
-A Shiny application for visualizing trial data as heatmaps.
+TrialDataAnalysis is a Shiny application for visualizing field trial data as heatmaps.
 
-## Current functionality
+## Features
 
 ### Data upload
 
 - Upload CSV files
 - Automatic dataset loading
+- Immediate dataset validation
 
 ### Dataset validation
 
-The application checks for the required columns:
+The application checks for:
 
-- row
-- column
-- value
+- row column
+- column column
+- availability of trait columns
 
-The user receives immediate feedback when columns are missing.
+Users receive direct feedback when required columns are missing.
 
-### Dataset information
+### Heatmap visualization
 
-After upload the application displays:
-
-- File name
-- Number of rows
-- Number of columns
-- Available column names
+- Generate heatmaps from trial data
+- Select different traits from a dropdown menu
+- Display values directly within the heatmap
+- Automatic color scaling
 
 ## Example input
 
 ```csv
-row,column,value
-1,1,10
-1,2,15
-2,1,12
-2,2,18
+row,column,yield,disease,height
+1,1,87,2,45
+1,2,92,1,47
+2,1,84,4,44
+2,2,95,2,48
+```
+
+## Project structure
+
+```text
+TrialDataAnalysis
+│
+├── app
+│   ├── app.R
+│   ├── ui.R
+│   └── server.R
+│
+├── R
+│   ├── validation.R
+│   └── heatmap.R
+│
+├── data
+│
+├── docs
+│
+└── tests
 ```
 
 ## Running the application
@@ -44,15 +64,22 @@ row,column,value
 shiny::runApp("app")
 ```
 
-## Roadmap
+## Development roadmap
 
 ### Completed
 
 - Project setup
+- Git integration
 - CSV upload
 - Dataset information
 - Dataset validation
+- Heatmap generation
+- Trait selection
 
 ### Planned
 
-- Heatmap visualization
+- Tabbed interface
+- Viridis color palettes
+- Heatmap export (PNG)
+- Interactive heatmaps
+- Trial statistics
