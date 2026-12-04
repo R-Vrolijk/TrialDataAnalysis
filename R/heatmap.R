@@ -6,7 +6,7 @@ create_heatmap <- function(df, trait) {
     df,
     aes(
       x = column,
-      y = -row,
+      y = row,
       fill = .data[[trait]]
     )
   ) +
@@ -24,6 +24,7 @@ create_heatmap <- function(df, trait) {
       low = "lightblue",
       high = "darkred"
     ) +
+    scale_y_reverse() +
     labs(
       title = paste("Heatmap:", trait),
       x = "Column",
@@ -36,7 +37,8 @@ create_heatmap <- function(df, trait) {
       panel.grid = element_blank(),
       plot.title = element_text(
         face = "bold",
-        hjust = 0.5
+        hjust = 0.5,
+        size = 14
       ),
       axis.title = element_text(
         face = "bold"
