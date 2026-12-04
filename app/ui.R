@@ -1,4 +1,5 @@
 library(shiny)
+library(DT)
 
 ui <- fluidPage(
   
@@ -54,7 +55,7 @@ ui <- fluidPage(
           
           h3("Data Preview"),
           
-          tableOutput("data_preview")
+          DTOutput("data_preview")
           
         ),
         

@@ -1,5 +1,6 @@
 library(shiny)
 library(readr)
+library(DT)
 
 source("../R/validation.R")
 source("../R/heatmap.R")
@@ -152,13 +153,17 @@ server <- function(input, output, session) {
   # Preview tab
   # =====================
   
-  output$data_preview <- renderTable({
+  output$data_preview <- renderDT({
     
     req(uploaded_data())
     
-    head(
+    datatable(
       uploaded_data(),
-      10
+      options = list(
+        pageLength = 10,
+        scrollX = TRUE
+      ),
+      rownames = FALSE
     )
     
   })
