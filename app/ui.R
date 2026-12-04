@@ -12,6 +12,12 @@ ui <- fluidPage(
         inputId = "csv_file",
         label = "Upload CSV file",
         accept = ".csv"
+      ),
+      
+      selectInput(
+        inputId = "selected_trait",
+        label = "Select trait",
+        choices = NULL
       )
       
     ),

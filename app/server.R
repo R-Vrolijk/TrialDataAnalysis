@@ -1,11 +1,14 @@
 library(shiny)
 library(readr)
-library(ggplot2)
 
 source("../R/validation.R")
 source("../R/heatmap.R")
 
 server <- function(input, output, session) {
+  
+  # =====================
+  # Read uploaded dataset
+  # =====================
   
   uploaded_data <- reactive({
     
@@ -17,6 +20,34 @@ server <- function(input, output, session) {
     )
     
   })
+  
+  # =====================
+  # Update trait selector
+  # =====================
+  
+  observe({
+    
+    req(uploaded_data())
+    
+    df <- uploaded_data()
+    
+    trait_columns <- setdiff(
+      names(df),
+      c("row", "column")
+    )
+    
+    updateSelectInput(
+      session = session,
+      inputId = "selected_trait",
+      choices = trait_columns,
+      selected = trait_columns[1]
+    )
+    
+  })
+  
+  # =====================
+  # Dataset information
+  # =====================
   
   output$dataset_info <- renderUI({
     
@@ -57,6 +88,10 @@ server <- function(input, output, session) {
     
   })
   
+  # =====================
+  # Validation
+  # =====================
+  
   output$validation_status <- renderUI({
     
     req(uploaded_data())
@@ -84,10 +119,14 @@ server <- function(input, output, session) {
         ),
         
         tags$li(
-          if (result$has_value)
-            "✅ value found"
+          if (result$has_trait)
+            paste(
+              "✅",
+              length(result$trait_columns),
+              "trait column(s) found"
+            )
           else
-            "❌ value missing"
+            "❌ no trait columns found"
         )
         
       ),
@@ -109,9 +148,14 @@ server <- function(input, output, session) {
     
   })
   
+  # =====================
+  # Heatmap
+  # =====================
+  
   output$heatmap_plot <- renderPlot({
     
     req(uploaded_data())
+    req(input$selected_trait)
     
     df <- uploaded_data()
     
@@ -124,7 +168,10 @@ server <- function(input, output, session) {
       )
     )
     
-    create_heatmap(df)
+    create_heatmap(
+      df = df,
+      trait = input$selected_trait
+    )
     
   })
   
