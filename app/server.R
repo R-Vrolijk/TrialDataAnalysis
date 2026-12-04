@@ -2,6 +2,9 @@ library(shiny)
 library(readr)
 library(ggplot2)
 
+source("../R/validation.R")
+source("../R/heatmap.R")
+
 server <- function(input, output, session) {
   
   uploaded_data <- reactive({
@@ -19,7 +22,7 @@ server <- function(input, output, session) {
     
     req(uploaded_data())
     
-    cols <- names(uploaded_data())
+    df <- uploaded_data()
     
     tagList(
       
@@ -35,14 +38,17 @@ server <- function(input, output, session) {
         
         p(strong("File:"), input$csv_file$name),
         
-        p(strong("Rows:"), nrow(uploaded_data())),
+        p(strong("Rows:"), nrow(df)),
         
-        p(strong("Columns:"), ncol(uploaded_data())),
+        p(strong("Columns:"), ncol(df)),
         
         h5("Detected columns"),
         
         tags$ul(
-          lapply(cols, tags$li)
+          lapply(
+            names(df),
+            tags$li
+          )
         )
         
       )
@@ -55,36 +61,40 @@ server <- function(input, output, session) {
     
     req(uploaded_data())
     
-    cols <- names(uploaded_data())
-    
-    has_row <- "row" %in% cols
-    has_column <- "column" %in% cols
-    has_value <- "value" %in% cols
+    result <- validate_dataset(
+      uploaded_data()
+    )
     
     tagList(
       
       tags$ul(
         
         tags$li(
-          if (has_row) "✅ row found"
-          else "❌ row missing"
+          if (result$has_row)
+            "✅ row found"
+          else
+            "❌ row missing"
         ),
         
         tags$li(
-          if (has_column) "✅ column found"
-          else "❌ column missing"
+          if (result$has_column)
+            "✅ column found"
+          else
+            "❌ column missing"
         ),
         
         tags$li(
-          if (has_value) "✅ value found"
-          else "❌ value missing"
+          if (result$has_value)
+            "✅ value found"
+          else
+            "❌ value missing"
         )
         
       ),
       
       br(),
       
-      if (has_row & has_column & has_value)
+      if (result$is_valid)
         div(
           style = "color:green;font-weight:bold;",
           "Ready to generate heatmap"
@@ -103,39 +113,18 @@ server <- function(input, output, session) {
     
     req(uploaded_data())
     
-    cols <- names(uploaded_data())
-    
-    validate(
-      need("row" %in% cols, "Missing column: row"),
-      need("column" %in% cols, "Missing column: column"),
-      need("value" %in% cols, "Missing column: value")
-    )
-    
     df <- uploaded_data()
     
-    ggplot(
-      df,
-      aes(
-        x = column,
-        y = -row,
-        fill = value
+    result <- validate_dataset(df)
+    
+    validate(
+      need(
+        result$is_valid,
+        "Dataset cannot be plotted."
       )
-    ) +
-      geom_tile(color = "white") +
-      scale_fill_gradient(
-        low = "lightblue",
-        high = "darkred"
-      ) +
-      labs(
-        x = "Column",
-        y = "Row",
-        fill = "Value"
-      ) +
-      coord_equal() +
-      theme_minimal() +
-      theme(
-        panel.grid = element_blank()
-      )
+    )
+    
+    create_heatmap(df)
     
   })
   
