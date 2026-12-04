@@ -8,6 +8,8 @@ ui <- fluidPage(
     
     sidebarPanel(
       
+      h4("Input"),
+      
       fileInput(
         inputId = "csv_file",
         label = "Upload CSV file",
@@ -24,21 +26,52 @@ ui <- fluidPage(
     
     mainPanel(
       
-      h3("Dataset information"),
-      
-      uiOutput("dataset_info"),
-      
-      br(),
-      
-      h3("Validation"),
-      
-      uiOutput("validation_status"),
-      
-      br(),
-      
-      h3("Heatmap"),
-      
-      plotOutput("heatmap_plot")
+      tabsetPanel(
+        
+        tabPanel(
+          
+          "Dataset",
+          
+          br(),
+          
+          h3("Dataset Information"),
+          
+          uiOutput("dataset_info"),
+          
+          br(),
+          
+          h3("Validation"),
+          
+          uiOutput("validation_status")
+          
+        ),
+        
+        tabPanel(
+          
+          "Preview",
+          
+          br(),
+          
+          h3("Data Preview"),
+          
+          tableOutput("data_preview")
+          
+        ),
+        
+        tabPanel(
+          
+          "Heatmap",
+          
+          br(),
+          
+          plotOutput(
+            "heatmap_plot",
+            height = "700px"
+          )
+          
+        )
+        
+      )
       
     )
     

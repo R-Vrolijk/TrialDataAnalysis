@@ -149,6 +149,21 @@ server <- function(input, output, session) {
   })
   
   # =====================
+  # Preview tab
+  # =====================
+  
+  output$data_preview <- renderTable({
+    
+    req(uploaded_data())
+    
+    head(
+      uploaded_data(),
+      10
+    )
+    
+  })
+  
+  # =====================
   # Heatmap
   # =====================
   
