@@ -1,6 +1,7 @@
 library(shiny)
 library(readr)
 library(DT)
+library(plotly)
 
 source("../R/validation.R")
 source("../R/heatmap.R")
@@ -148,7 +149,7 @@ server <- function(input, output, session) {
     
   })
   
-  output$heatmap_plot <- renderPlot({
+  output$heatmap_plot <- renderPlotly({
     
     req(uploaded_data())
     req(input$selected_trait)
@@ -196,12 +197,16 @@ server <- function(input, output, session) {
       )
       
       print(
-        
-        create_heatmap(
-          df = uploaded_data(),
-          trait = input$selected_trait
-        )
-        
+        ggplot(
+          uploaded_data(),
+          aes(
+            x = column,
+            y = row,
+            fill = .data[[input$selected_trait]]
+          )
+        ) +
+          geom_tile(color = "white") +
+          scale_y_reverse()
       )
       
       dev.off()

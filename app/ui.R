@@ -1,6 +1,7 @@
 library(shiny)
 library(DT)
 library(bslib)
+library(plotly)
 
 ui <- fluidPage(
   
@@ -79,9 +80,7 @@ ui <- fluidPage(
           br(),
           br(),
           
-          h3("Heatmap"),
-          
-          plotOutput(
+          plotlyOutput(
             "heatmap_plot",
             height = "800px"
           )

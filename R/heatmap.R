@@ -1,13 +1,19 @@
 library(ggplot2)
+library(plotly)
 
 create_heatmap <- function(df, trait) {
   
-  ggplot(
+  p <- ggplot(
     df,
     aes(
       x = column,
       y = row,
-      fill = .data[[trait]]
+      fill = .data[[trait]],
+      text = paste(
+        "Row:", row,
+        "<br>Column:", column,
+        paste0("<br>", trait, ": ", .data[[trait]])
+      )
     )
   ) +
     geom_tile(
@@ -43,5 +49,10 @@ create_heatmap <- function(df, trait) {
         face = "bold"
       )
     )
+  
+  ggplotly(
+    p,
+    tooltip = "text"
+  )
   
 }
