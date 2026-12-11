@@ -1,32 +1,54 @@
 # Requirements
 
-## Version 1.0
+## Version 0.2
 
 ### Input
 
-CSV file containing:
+The application accepts CSV files containing:
+
+Required columns:
 
 - row
 - column
-- value
 
-### Data validation
+Additional trait columns:
+
+- yield
+- disease
+- height
+- density
+
+or any other numerical trait.
+
+### Dataset validation
 
 The application must:
 
-- validate the presence of row
-- validate the presence of column
-- validate the presence of value
+- validate row column
+- validate column column
+- detect available trait columns
 
-### Dataset summary
+### Trait selection
 
-The application must display:
+The user must be able to:
 
-- file name
-- row count
-- column count
-- detected column names
+- view available traits
+- select a trait
+- update the heatmap automatically
 
-### Output
+### Visualization
 
-Heatmap visualization (planned)
+The application must:
+
+- display a heatmap
+- display numerical values inside cells
+- provide automatic color scaling
+
+### User feedback
+
+The application must provide:
+
+- file information
+- dataset information
+- validation status
+- plotting status

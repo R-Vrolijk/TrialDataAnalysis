@@ -37,8 +37,7 @@ create_heatmap <- function(df, trait) {
       panel.grid = element_blank(),
       plot.title = element_text(
         face = "bold",
-        hjust = 0.5,
-        size = 14
+        hjust = 0.5
       ),
       axis.title = element_text(
         face = "bold"

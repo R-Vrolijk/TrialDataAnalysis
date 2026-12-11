@@ -1,7 +1,13 @@
 library(shiny)
 library(DT)
+library(bslib)
 
 ui <- fluidPage(
+  
+  theme = bs_theme(
+    version = 5,
+    bootswatch = "flatly"
+  ),
   
   titlePanel("Trial Data Analysis"),
   
@@ -65,9 +71,11 @@ ui <- fluidPage(
           
           br(),
           
+          h3("Heatmap"),
+          
           plotOutput(
             "heatmap_plot",
-            height = "700px"
+            height = "800px"
           )
           
         )

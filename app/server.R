@@ -7,10 +7,6 @@ source("../R/heatmap.R")
 
 server <- function(input, output, session) {
   
-  # =====================
-  # Read uploaded dataset
-  # =====================
-  
   uploaded_data <- reactive({
     
     req(input$csv_file)
@@ -21,10 +17,6 @@ server <- function(input, output, session) {
     )
     
   })
-  
-  # =====================
-  # Update trait selector
-  # =====================
   
   observe({
     
@@ -45,10 +37,6 @@ server <- function(input, output, session) {
     )
     
   })
-  
-  # =====================
-  # Dataset information
-  # =====================
   
   output$dataset_info <- renderUI({
     
@@ -88,10 +76,6 @@ server <- function(input, output, session) {
     )
     
   })
-  
-  # =====================
-  # Validation
-  # =====================
   
   output$validation_status <- renderUI({
     
@@ -149,10 +133,6 @@ server <- function(input, output, session) {
     
   })
   
-  # =====================
-  # Preview tab
-  # =====================
-  
   output$data_preview <- renderDT({
     
     req(uploaded_data())
@@ -167,10 +147,6 @@ server <- function(input, output, session) {
     )
     
   })
-  
-  # =====================
-  # Heatmap
-  # =====================
   
   output$heatmap_plot <- renderPlot({
     
