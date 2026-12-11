@@ -171,4 +171,43 @@ server <- function(input, output, session) {
     
   })
   
+  output$download_heatmap <- downloadHandler(
+    
+    filename = function() {
+      
+      paste0(
+        "heatmap_",
+        input$selected_trait,
+        ".png"
+      )
+      
+    },
+    
+    content = function(file) {
+      
+      req(uploaded_data())
+      req(input$selected_trait)
+      
+      png(
+        filename = file,
+        width = 1200,
+        height = 900,
+        res = 150
+      )
+      
+      print(
+        
+        create_heatmap(
+          df = uploaded_data(),
+          trait = input$selected_trait
+        )
+        
+      )
+      
+      dev.off()
+      
+    }
+    
+  )
+  
 }

@@ -71,6 +71,14 @@ ui <- fluidPage(
           
           br(),
           
+          downloadButton(
+            outputId = "download_heatmap",
+            label = "Download PNG"
+          ),
+          
+          br(),
+          br(),
+          
           h3("Heatmap"),
           
           plotOutput(
